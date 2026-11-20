@@ -1,5 +1,5 @@
 // Offline cache: everything the tuner needs is a handful of static files.
-const CACHE = "tuner-v1";
+const CACHE = "tuner-v2";
 const ASSETS = [
   "./",
   "index.html",
