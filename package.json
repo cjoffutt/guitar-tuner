@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "scripts": { "test": "node test/pitch_test.js && node test/synth_test.js" } }

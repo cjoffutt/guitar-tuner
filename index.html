@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tuner</title>
+<meta name="description" content="A guitar tuner for 24 tunings, grouped by feel.">
+<meta name="theme-color" content="#0A0908">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tuner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="frame">
+  <div id="orb" aria-live="polite">
+    <div id="stage">
+
+      <!-- PAGE_FEEL -->
+      <section class="page" id="page-feel" hidden>
+        <h1 class="lbl f28 ink" style="top:64px">Pick a feel</h1>
+        <div class="list" id="feel-list" style="top:112px;height:248px"></div>
+        <button class="card btn-home" id="btn-a4" style="left:153px;top:372px;width:160px;height:44px">
+          <span class="f20 ink" id="a4-home">A4 440</span>
+        </button>
+      </section>
+
+      <!-- PAGE_LIST -->
+      <section class="page" id="page-list" hidden>
+        <button class="card back" data-back="feel" aria-label="Back">&lt;</button>
+        <h1 class="lbl f28" id="list-title" style="top:60px"></h1>
+        <p class="lbl f14 muted" id="list-blurb" style="top:94px"></p>
+        <div class="list" id="tune-list" style="top:122px;height:310px"></div>
+      </section>
+
+      <!-- PAGE_TUNE -->
+      <section class="page" id="page-tune" hidden>
+        <svg id="arc" viewBox="0 0 260 260" width="260" height="260" aria-hidden="true">
+          <path id="arc-bg" fill="none" stroke="#3A342C" stroke-width="12" stroke-linecap="round"/>
+          <path id="arc-ind" fill="none" stroke="#4A433C" stroke-width="12" stroke-linecap="round"/>
+          <circle id="arc-knob" r="10" fill="#4A433C"/>
+        </svg>
+        <div class="lbl f14 muted" id="feel-lbl" style="top:98px"></div>
+        <div class="lbl f20 ink" id="name-lbl" style="top:118px"></div>
+        <button class="lbl f48 ink note" id="note-lbl" style="top:148px" aria-label="Note">-</button>
+        <div class="lbl f28 ink" id="cents-lbl" style="top:208px"></div>
+        <div class="lbl f14 muted" id="status-lbl" style="top:244px">Pluck a string</div>
+        <div class="lbl f14 muted" id="open-lbl" style="top:266px"></div>
+        <div id="dot"></div>
+        <div id="pills"></div>
+        <button class="card action" id="btn-hear" style="left:96px"><span class="f20 ink" id="hear-lbl">Hear</span></button>
+        <button class="card action" id="btn-hold" style="left:246px"><span class="f20 ink" id="hold-lbl">Hold</span></button>
+        <button class="card back" data-back="list" aria-label="Back">&lt;</button>
+      </section>
+
+      <!-- PAGE_A4 (web stand-in for the Wi-Fi page slot) -->
+      <section class="page" id="page-a4" hidden>
+        <button class="card back" data-back="feel" aria-label="Back">&lt;</button>
+        <h1 class="lbl f28 ink" style="top:110px">Reference</h1>
+        <p class="lbl f14 muted" style="top:150px">Where A above middle C sits</p>
+        <div class="lbl f48 ink" id="a4-big" style="top:186px">440</div>
+        <div class="lbl f14 muted" style="top:246px">Hz</div>
+        <button class="card action" id="a4-down" style="left:96px;top:290px"><span class="f20 ink">&minus; 1</span></button>
+        <button class="card action" id="a4-up" style="left:246px;top:290px"><span class="f20 ink">+ 1</span></button>
+        <button class="card action" id="a4-reset" style="left:168px;top:350px"><span class="f20 ink">440</span></button>
+      </section>
+
+    </div>
+  </div>
+</main>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

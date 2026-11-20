@@ -1,0 +1,178 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  --bg: #100E0C;      /* k_bg */
+  --card: #221F1B;    /* k_card */
+  --card-down: #2E2924;
+  --ink: #F6F1E8;     /* k_ink */
+  --muted: #A39B90;   /* k_muted */
+  --green: #9BE7B8;   /* k_green */
+  --flat: #9EC4E6;    /* k_flat */
+  --sharp: #F0C36A;   /* k_sharp */
+  --octave: #F0A090;  /* k_octave */
+  --glow: #E0C49A;
+  --orb: 466px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0A0908;
+  color: var(--ink);
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  font-weight: 500; /* LVGL's built-in Montserrat is the medium cut */
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--glow) 9%, transparent) 0, transparent 60%),
+    #0A0908;
+  transition: background 600ms ease;
+}
+
+#frame {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* The round 466x466 AMOLED, scaled to fit. A thin bezel and a soft shadow
+   stand in for the badge's metal ring. */
+#orb {
+  position: relative;
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 50%;
+  background: var(--bg);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 calc(var(--orb) * 0.018) #1B1916,
+    0 0 0 calc(var(--orb) * 0.022) #2A2622,
+    0 calc(var(--orb) * 0.04) calc(var(--orb) * 0.12) rgba(0, 0, 0, 0.65);
+  isolation: isolate;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 466px;
+  height: 466px;
+  transform-origin: 0 0;
+  transform: scale(var(--scale, 1));
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg);
+}
+.page[hidden] { display: none; }
+
+h1, p { margin: 0; font-weight: 500; }
+
+.f14 { font-size: 14px; line-height: 16px; }
+.f20 { font-size: 20px; line-height: 22px; }
+.f28 { font-size: 28px; line-height: 32px; }
+.f48 { font-size: 48px; line-height: 54px; }
+.ink { color: var(--ink); }
+.muted { color: var(--muted); }
+
+/* LV_ALIGN_TOP_MID labels */
+.lbl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  position: relative;
+  display: block;
+  text-align: left;
+  transition: background 80ms;
+}
+.card:active { background: var(--card-down); }
+.card:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+
+.btn-home, .action, .back { position: absolute; display: grid; place-items: center; }
+.btn-home { border-radius: 16px; }
+.back { left: 86px; top: 62px; width: 64px; height: 36px; border-radius: 14px; font-size: 20px; }
+.action { top: 364px; width: 130px; height: 42px; border-radius: 21px; }
+
+/* make_list(): 340 wide at x=63, column flex, 8px rows, 36px bottom pad */
+.list {
+  position: absolute;
+  left: 63px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 36px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.list::-webkit-scrollbar { display: none; }
+.list .card { flex: none; width: 324px; }
+.feel-card { height: 74px; }
+.tune-card { height: 92px; }
+.card .t, .card .s, .card .b { position: absolute; white-space: nowrap; }
+.feel-card .t { left: 16px; top: 12px; }
+.feel-card .b { left: 16px; top: 40px; width: 292px; white-space: normal; }
+.tune-card .t { left: 14px; top: 8px; }
+.tune-card .s { left: 14px; top: 36px; white-space: pre; }
+.tune-card .b { left: 14px; top: 58px; width: 296px; white-space: normal; }
+
+/* Tuner page */
+#arc { position: absolute; left: 103px; top: 30px; pointer-events: none; }
+#arc-ind, #arc-knob { transition: stroke 120ms, fill 120ms; }
+.note { pointer-events: auto; background: none; }
+#dot {
+  position: absolute; left: 118px; top: 248px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--ink); opacity: 0.16;
+}
+.pill {
+  position: absolute; top: 298px; width: 50px; height: 58px; border-radius: 16px;
+  border: 3px solid transparent;
+  text-align: center;
+}
+.pill .num { position: absolute; left: 0; right: 0; top: 2px; color: var(--muted); }
+.pill .pn { position: absolute; left: 0; right: 0; bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
